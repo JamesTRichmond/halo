@@ -104,6 +104,7 @@ cython_debug/
 
 # Run output (training scripts and profiling write these at the repo root)
 /out/
+/artifacts/coevolution/
 trainer_output/
 # Equivalence harness records (make verify-move / verify-artifacts), one per head commit
 /evidence/
