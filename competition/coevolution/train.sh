@@ -74,7 +74,7 @@ import sys
 sys.path.insert(0, "competition/coevolution")
 from data import COACH, cases, message, user_turn
 from evaluate import BASE, decode
-from huggingface_hub import snapshot_download
+from huggingface_hub import hf_hub_download
 from pathlib import Path
 import json
 from safetensors import safe_open
@@ -91,7 +91,8 @@ def sinks(directory):
     return result
 
 revision = yaml.safe_load(Path("competition/coevolution/sft.yaml").read_text())["model_revision"]
-expected = sinks(Path(snapshot_download(BASE, revision=revision, local_files_only=True)))
+index_path = hf_hub_download(BASE, "model.safetensors.index.json", revision=revision, local_files_only=True)
+expected = sinks(Path(index_path).parent)
 actual = sinks(Path(sys.argv[1]))
 if not expected or actual.keys() != expected.keys() or any(
     not torch.equal(expected[key].to(actual[key].dtype), actual[key]) for key in expected
