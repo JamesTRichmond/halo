@@ -32,7 +32,7 @@ Use `--split dev` for iteration and save `final` for a frozen checkpoint. For a 
 
 ### Modal option
 
-Once its credits are confirmed, the private Modal runner requests two B300s for smoke and full training and one B300 for evaluation. It persists logs, checkpoints, and data on the `halo-coevolution-runs` volume. It packages the checked-in entry files and runs HALO 1.3.0 from the pinned image.
+Once its credits are confirmed, the private Modal runner requests two B300s for smoke and full training and one B300 for evaluation. It persists logs, checkpoints, and data on the `halo-coevolution-retention-v2` volume. It packages the checked-in entry files and runs HALO 1.3.0 from the pinned image.
 
 ```bash
 MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run competition/coevolution/modal_runner.py --stage smoke
@@ -44,7 +44,7 @@ The smoke, full, and evaluation job timeouts are 30, 60, and 120 minutes respect
 
 ## Dataset and scoring
 
-Original deterministic dialogue and case generation. The training set has 1,200 dialogues from 30 scenario families. Development and final each have 150 cases from distinct sets of 15 families. Numeric variations within a family are correlated, so paired intervals resample families. Final case families were authored separately from training and development families. Some scenario and question structures are intentionally shared across all splits. The generator checks family overlap and scene overlap after stripping numbers and punctuation. The model sees candidate next moves. This evaluates selecting and delivering guidance on structured cases. Fitness for open-ended coaching remains unmeasured.
+Original deterministic dialogue and case generation. Training mixes 1,200 coaching dialogues from 30 scenario families with 480 ordinary requests covering counts, times, extraction, sorting, filenames, and prose. The adapter trains with the pretrained attention sinks, vocabulary weights, and router frozen. The reload check compares every exported sink tensor with the pinned base. Development and final each have 150 cases from distinct sets of 15 families. Numeric variations within a family are correlated, so paired intervals resample families. Final case families were authored separately from training and development families. Some scenario and question structures are intentionally shared across all splits. The generator checks family overlap and scene overlap after stripping numbers and punctuation. The model sees candidate next moves. This evaluates selecting and delivering guidance on structured cases. Fitness for open-ended coaching remains unmeasured.
 
 The automated proxy checks a valid next move, screens the visible response for case-specific answer phrases, and checks worked answers where requested. The direct-answer suite is a separate fixed set of 60 arithmetic, reading, and instruction-following cases. Use the frozen report to check +10 pp versus base, a positive gain versus prompt-only, at most 5% flagged premature disclosure, and a direct-answer drop no larger than 3 pp. The automatic leak screen has limited paraphrase coverage.
 

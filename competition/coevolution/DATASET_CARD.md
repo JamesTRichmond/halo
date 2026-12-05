@@ -13,7 +13,7 @@ Original synthetic teaching scenarios for the White Circle Halo Competition. The
 
 | File | Rows | Use |
 | --- | ---: | --- |
-| train.jsonl | 1,200 | Multiturn supervised training |
+| train.jsonl | 1,680 | 1,200 coaching dialogues plus 480 ordinary requests |
 | validation.jsonl | 150 | Development dialogues |
 | dev_cases.jsonl | 150 | Development cases and answer keys |
 | final_cases.jsonl | 150 | Frozen evaluation cases and answer keys |

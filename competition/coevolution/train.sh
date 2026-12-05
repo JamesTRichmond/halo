@@ -73,7 +73,32 @@ python - "$checkpoint" <<'PY'
 import sys
 sys.path.insert(0, "competition/coevolution")
 from data import COACH, cases, message, user_turn
-from evaluate import decode
+from evaluate import BASE, decode
+from huggingface_hub import snapshot_download
+from pathlib import Path
+import json
+from safetensors import safe_open
+import torch
+import yaml
+
+def sinks(directory):
+    index = json.loads((directory / "model.safetensors.index.json").read_text())["weight_map"]
+    result = {}
+    for name, shard in index.items():
+        if name.endswith(".sinks"):
+            with safe_open(directory / shard, framework="pt") as weights:
+                result[name] = weights.get_tensor(name)
+    return result
+
+revision = yaml.safe_load(Path("competition/coevolution/sft.yaml").read_text())["model_revision"]
+expected = sinks(Path(snapshot_download(BASE, revision=revision, local_files_only=True)))
+actual = sinks(Path(sys.argv[1]))
+if not expected or actual.keys() != expected.keys() or any(
+    not torch.equal(expected[key].to(actual[key].dtype), actual[key]) for key in expected
+):
+    raise RuntimeError("Export did not preserve the pretrained attention sinks")
+print(f"Verified {len(actual)} pretrained attention sink tensors")
+
 generate = decode(sys.argv[1], None, 1)
 chat = [message("system", COACH), message("user", user_turn(cases("dev")[0]))]
 if not next(generate([chat], 31)):

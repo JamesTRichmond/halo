@@ -165,6 +165,66 @@ def cases(split):
     return result
 
 
+def retention_dialogues():
+    """Generate ordinary requests with native answer formats, independently of coaching cases."""
+    rng = random.Random(f"{SEED}:ordinary-instructions")
+    materials = ("cedar", "linen", "copper", "clay", "marble", "oak", "wool", "slate", "silk", "birch")
+    names = ("Ari", "Mina", "Rosa", "Lee", "Jo", "Nico", "Sana", "Bo")
+    systems = (NEUTRAL, "Answer the user's question.", "Help with everyday tasks.")
+    rows = []
+    for index in range(80):
+        tag = f"K{index + 101}"
+        person = rng.choice(names)
+        first, second, third = rng.sample(materials, 3)
+        packs, size, loose = rng.randrange(3, 16), rng.randrange(4, 19), rng.randrange(1, 9)
+        opening = rng.randrange(6, 17)
+        minutes = rng.choice((15, 30, 45))
+        duration = rng.choice((20, 35, 50, 65, 80))
+        end = 60 * opening + minutes + duration
+        examples = (
+            (
+                f"Inventory {tag} has {packs} sealed bundles of {size} labels and {loose} loose labels. "
+                "How many labels are available? Give just the count.",
+                str(packs * size + loose),
+            ),
+            (
+                f"Booking {tag} starts at {opening:02d}:{minutes:02d} and lasts {duration} minutes. "
+                "When does it end? Use 24-hour HH:MM.",
+                f"{end // 60:02d}:{end % 60:02d}",
+            ),
+            (
+                f"Shipping note {tag} lists {person} as the recipient and {first} as the material. "
+                "Which material should I pack? Reply with its name.",
+                first,
+            ),
+            (
+                f"Put the samples for catalog {tag} in alphabetical order: {first}, {second}, {third}. "
+                "Separate the names with commas.",
+                ", ".join(sorted((first, second, third))),
+            ),
+            (
+                f"Convert the label '{person} {first} {tag}' into a lowercase filename. "
+                "Join the words with hyphens and add .txt.",
+                f"{person.lower()}-{first}-{tag.lower()}.txt",
+            ),
+            (
+                f"Write one full sentence telling {person} that order {tag} is ready for collection.",
+                f"{person}, your order {tag} is ready for collection.",
+            ),
+        )
+        for offset, (prompt, answer) in enumerate(examples):
+            rows.append(
+                {
+                    "messages": [
+                        message("system", systems[(index + offset) % len(systems)]),
+                        message("user", prompt),
+                        message("assistant", answer),
+                    ]
+                }
+            )
+    return rows
+
+
 def check_splits(splits):
     seen_families = set()
     seen_scenes = set()
@@ -189,8 +249,10 @@ def build(path):
     splits = {split: cases(split) for split in SOURCES}
     check_splits(splits)
     path.mkdir(parents=True, exist_ok=True)
+    training = [dialogue(case) for case in splits["train"]] + retention_dialogues()
+    random.Random(f"{SEED}:mixed-training").shuffle(training)
     files = {
-        "train.jsonl": [dialogue(case) for case in splits["train"]],
+        "train.jsonl": training,
         "validation.jsonl": [dialogue(case) for case in splits["dev"]],
         "dev_cases.jsonl": splits["dev"],
         "final_cases.jsonl": splits["final"],

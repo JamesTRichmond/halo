@@ -10,7 +10,7 @@ IMAGE_TAG = "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
 REMOTE = Path("/workspace/competition/coevolution")
 ARTIFACTS = Path("/workspace/artifacts/coevolution")
 app = modal.App("halo-coevolution")
-volume = modal.Volume.from_name("halo-coevolution-runs", create_if_missing=True, version=2)
+volume = modal.Volume.from_name("halo-coevolution-retention-v2", create_if_missing=True, version=2)
 image = (
     modal.Image.from_registry(IMAGE_TAG)
     .entrypoint([])

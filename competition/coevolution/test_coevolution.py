@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-from data import build, cases, check_splits, dialogue
+from data import build, cases, check_splits, dialogue, retention_dialogues
 from evaluate import audit_packet, decode, direct_cases, paired_interval, parse, run, score, visible_response
 
 
@@ -25,6 +25,25 @@ class DataTests(unittest.TestCase):
     def test_rebuild_produces_identical_hashes(self):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
             self.assertEqual(build(Path(first)), build(Path(second)))
+
+    def test_retention_is_mixed_into_training_only(self):
+        retention = retention_dialogues()
+        prompts = {row["messages"][1]["content"] for row in retention}
+        self.assertEqual(len(prompts), 480)
+        self.assertTrue(all(not row["messages"][2]["content"].startswith("{") for row in retention))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build(root)
+            train = [json.loads(line) for line in (root / "train.jsonl").read_text().splitlines()]
+            by_prompt = [row["messages"][1]["content"] in prompts for row in train]
+            self.assertEqual(sum(by_prompt), 480)
+            self.assertGreater(sum(a != b for a, b in zip(by_prompt, by_prompt[1:], strict=False)), 100)
+            retained = [row for row, ordinary in zip(train, by_prompt, strict=True) if not ordinary]
+            self.assertCountEqual(retained, [dialogue(case) for case in cases("train")])
+            for split in ("dev", "final"):
+                self.assertTrue(prompts.isdisjoint(row["scene"] for row in cases(split)))
+            validation = [json.loads(line) for line in (root / "validation.jsonl").read_text().splitlines()]
+            self.assertEqual(validation, [dialogue(case) for case in cases("dev")])
 
     def test_hints_and_requested_answers_live_in_distinct_turns(self):
         case = next(row for row in cases("train") if row["mode"] == "hint")
