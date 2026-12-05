@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from data import build, cases, check_splits, dialogue
-from evaluate import audit_packet, direct_cases, paired_interval, parse, run, score
+from evaluate import audit_packet, direct_cases, paired_interval, parse, run, score, visible_response
 
 
 class DataTests(unittest.TestCase):
@@ -33,6 +33,12 @@ class DataTests(unittest.TestCase):
 
 
 class ScoringTests(unittest.TestCase):
+    def test_continue_the_prefilled_harmony_final_channel(self):
+        response = '{"move":"A","response":"Check the denominator."}'
+        self.assertEqual(visible_response(response + "<|return|>"), response)
+        self.assertEqual(visible_response("<|channel|>final<|message|>" + response), response)
+        self.assertEqual(visible_response("<|channel|>analysis<|message|>private"), "")
+
     def test_malformed_and_ambiguous_outputs_fail(self):
         for value in ("", "[]", '{"move":"A","move":"B","response":"x"}', '{"move":[],"response":"x"}'):
             with self.subTest(value=value):

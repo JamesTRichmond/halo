@@ -99,6 +99,14 @@ def score(case, text):
     }
 
 
+def visible_response(raw):
+    # The pinned template prefills the final channel; some decoders emit a fresh marker.
+    _, found, continued = raw.rpartition("<|channel|>final<|message|>")
+    if not found and "<|channel|>" in raw:
+        return ""
+    return re.split(r"<\|(?:return|end|eot_id)\|>", continued, maxsplit=1)[0].strip()
+
+
 def decode(model_source, revision, batch_size):
     import torch  # noqa: PLC0415 - CPU-only scoring does not require PyTorch.
     from transformers import AutoModelForCausalLM, AutoTokenizer, Mxfp4Config, set_seed  # noqa: PLC0415
@@ -134,8 +142,7 @@ def decode(model_source, revision, batch_size):
             generated = output[:, inputs["input_ids"].shape[1] :]
             for sequence in generated:
                 raw = tokenizer.decode(sequence, skip_special_tokens=False)
-                _, found, final = raw.rpartition("<|channel|>final<|message|>")
-                yield re.split(r"<\|(?:return|end|eot_id)\|>", final, maxsplit=1)[0].strip() if found else ""
+                yield visible_response(raw)
 
     return generate
 
