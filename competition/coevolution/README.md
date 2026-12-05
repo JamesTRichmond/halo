@@ -42,6 +42,17 @@ MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run competition/coevolution/modal_runn
 
 The smoke, full, and evaluation job timeouts are 30, 60, and 120 minutes respectively. Confirm the workspace can cover each stage before launching it.
 
+### Checkpoint push and Hub evaluation
+
+`push_checkpoint.py` uploads `checkpoint-210` from the retention volume to the private model repository, verifies every file by SHA-256 after downloading it back, and with `--stage eval` reloads it from the Hub and runs the single-arm evaluation against it. It needs a Modal secret named `hf-token` holding `HF_TOKEN` with write access to the model repository.
+
+```bash
+modal secret create hf-token HF_TOKEN=<write-scoped Hugging Face token>
+MODAL_IMAGE_BUILDER_VERSION=2025.06 modal run competition/coevolution/push_checkpoint.py --stage eval --split final
+```
+
+The push stage needs no GPU; the eval stage requests one B300. Outputs land on the retention volume at `artifacts/coevolution/eval-hub-<split>/`.
+
 ## Dataset and scoring
 
 Original deterministic dialogue and case generation. Training mixes 1,200 coaching dialogues from 30 scenario families with 480 ordinary requests covering counts, times, extraction, sorting, filenames, and prose. The adapter trains with the pretrained attention sinks, vocabulary weights, and router frozen. The reload check compares every exported sink tensor with the pinned base. Development and final each have 150 cases from distinct sets of 15 families. Numeric variations within a family are correlated, so paired intervals resample families. Final case families were authored separately from training and development families. Some scenario and question structures are intentionally shared across all splits. The generator checks family overlap and scene overlap after stripping numbers and punctuation. The model sees candidate next moves. This evaluates selecting and delivering guidance on structured cases. Fitness for open-ended coaching remains unmeasured.
