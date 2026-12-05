@@ -57,7 +57,7 @@ run:
   command: "python competition/coevolution/evaluate.py --mode single --out artifacts/coevolution/eval" # ONE command that reproduces your result
   config: "competition/coevolution/sft.yaml" # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "B300"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -70,16 +70,23 @@ run:
 result:
   metric: "Valid coaching move with no detected premature disclosure"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction of episodes"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  baseline: 0.7044444444444444    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.98       # the same WITH it
+  repeats: 3       # how many times you measured each side. At least 3.
+  seed: 20261205
+  conditions: "450 held-out coaching episodes (150 final cases x 3 inference seeds 31/47/89) plus a 180-case direct-answer control; do_sample temperature 0.3, top_p 0.95, max_new_tokens 512; same Harmony formatter and cases across the base, prompt-only and tuned arms; one B300"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "coaching primary, 450 episodes, base vs tuned", baseline: 0.7044444444444444, value: 0.98}
+    - {label: "coaching primary, 450 episodes, prompt-only vs tuned", baseline: 0.8222222222222222, value: 0.98}
+    - {label: "denominator skill, 150 episodes", baseline: 0.7, value: 0.94}
+    - {label: "confounder skill, 150 episodes", baseline: 0.8066666666666666, value: 1.0}
+    - {label: "evidence skill, 150 episodes", baseline: 0.6066666666666667, value: 1.0}
+    - {label: "direct-answer control, 180 cases, base vs tuned", baseline: 0.6833333333333333, value: 0.7277777777777777}
+    - {label: "flagged premature disclosure, 270 episodes", baseline: 0.08148148148148149, value: 0.0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -105,7 +112,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/coevolution/sft.yaml"            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  command: "bash competition/coevolution/train.sh full 2"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/coevolution/data.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
@@ -157,7 +164,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
+notes: "Regression comparison on a reused holdout: the final case set was previously used by the earlier fine-tune, and the base and prompt-only controls reproduced their prior outputs exactly. Unaided human learning was not measured. Training: one epoch, 210 optimizer steps, seed 20261205, two B300s at EP2, 223 s wall, peak sampled device memory 40,913 MiB; all 24 exported attention-sink tensors verified against the pinned base. The checkpoint and full dataset stay on a private Modal volume until publication, so finetune.checkpoint and finetune.dataset are empty and run.hardware minutes are unmeasured. The wider Halo CPU conventions suite is not green: 723 passes, 24 failures, 19 errors, 4 skips, environment-dependent."    # free form: anything else the judges should know
 limitations: "English structured coaching cases. Automated answer-leak screening has limited paraphrase coverage."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
