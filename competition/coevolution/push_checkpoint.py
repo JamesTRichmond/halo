@@ -60,17 +60,22 @@ def push():
 
     checkpoint = checkpoint_path()
     api = HfApi()
+    source = digests(checkpoint)
     commit = api.upload_folder(
         folder_path=str(checkpoint),
         repo_id=REPO,
         repo_type="model",
         commit_message="Upload tuned checkpoint-210",
     ).oid
+    names = set(api.list_repo_files(repo_id=REPO, revision=commit, repo_type="model"))
+    names -= {".gitattributes", "README.md"}
+    if names != set(source):
+        raise SystemExit(f"Listing mismatch: repo holds {sorted(names ^ set(source))[:10]} additionally.")
     verify = Path("/tmp/hub-verify")
     snapshot_download(repo_id=REPO, revision=commit, repo_type="model", local_dir=str(verify))
-    source, remote = digests(checkpoint), digests(verify)
-    if source != remote:
-        raise SystemExit(f"Roundtrip mismatch: {len(source)} uploaded, {len(remote)} verified.")
+    for name, want in source.items():
+        if hashlib.sha256((verify / name).read_bytes()).hexdigest() != want:
+            raise SystemExit(f"Roundtrip mismatch for {name}.")
     print(f"pushed {REPO}@{commit} and verified {len(source)} files", flush=True)  # noqa: T201 - CLI progress output.
     return commit
 
