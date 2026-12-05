@@ -58,7 +58,7 @@ run:
   config: "competition/coevolution/sft.yaml" # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B300"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 6      # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -109,11 +109,11 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "jamestrichmond/coevolution-reasoning-coach"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/coevolution/sft.yaml"            # path of the Halo config you trained with
   command: "bash competition/coevolution/train.sh full 2"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "jamestrichmond/coevolution-reasoning-coach"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/coevolution/data.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python competition/coevolution/evaluate.py --mode single --out artifacts/coevolution/eval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
@@ -162,8 +162,18 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+artifacts:          # paths with logs, traces or profiles
+  - "https://huggingface.co/jamestrichmond/coevolution-reasoning-coach"
+  - "https://huggingface.co/datasets/jamestrichmond/coevolution-reasoning-coach"
+  - "artifacts/coevolution/retention-v2/results.md"
+  - "artifacts/coevolution/retention-v2/conventions.log"
+agents:           # coding agents used: - {name: "Claude Code", model: "..."}
+  - {name: "Codex", model: "GPT-6.2 Astra"}
+  - {name: "Codex", model: "GPT-6.1 Sol"}
+  - {name: "Codex", model: "GPT-5.6 Luna"}
+  - {name: "Gemini", model: "Neon"}
+  - {name: "Gemini", model: "Hydrogen"}
+  - {name: "Mistral", model: "zai-glm-5-3"}
 notes: "Regression comparison on a reused holdout: the final case set was previously used by the earlier fine-tune, and the base and prompt-only controls reproduced their prior outputs exactly. Unaided human learning was not measured. Training: one epoch, 210 optimizer steps, seed 20261205, two B300s at EP2, 223 s wall, peak sampled device memory 40,913 MiB; all 24 exported attention-sink tensors verified against the pinned base. The checkpoint and full dataset stay on a private Modal volume until publication, so finetune.checkpoint and finetune.dataset are empty and run.hardware minutes are unmeasured. The wider Halo CPU conventions suite is not green: 723 passes, 24 failures, 19 errors, 4 skips, environment-dependent."    # free form: anything else the judges should know
 limitations: "English structured coaching cases. Automated answer-leak screening has limited paraphrase coverage."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
