@@ -26,9 +26,14 @@ if [[ "$(printf '%s\n' "$gpu_info" | wc -l | tr -d ' ')" != "$gpus" ]] || grep -
     exit 2
 fi
 run_dir="artifacts/coevolution/$mode"
-if [[ -e "$run_dir" ]]; then
-    printf 'Run output already exists at %s. Preserve it under a different name before retrying.\n' "$run_dir" >&2
+if [[ -f "$run_dir/reload-ok" ]]; then
+    printf 'A verified run already exists at %s.\n' "$run_dir" >&2
     exit 2
+fi
+if [[ -e "$run_dir" ]]; then
+    preserved=$(mktemp -d "artifacts/coevolution/failed-$mode.XXXXXX")
+    mv "$run_dir" "$preserved/"
+    printf 'Preserved previous partial run at %s/%s.\n' "$preserved" "$mode"
 fi
 mkdir -p "$run_dir"
 python competition/coevolution/data.py artifacts/coevolution/data
@@ -55,11 +60,11 @@ if [[ "$mode" == smoke ]]; then
 fi
 start=$SECONDS
 halo launch sft competition/coevolution/sft.yaml -n "$gpus" \
-    --expert_parallel_size="$gpus" --output_dir="$run_dir" "${extra[@]}" 2>&1 | tee "$run_dir/train.log"
+    --expert_parallel_size="$gpus" --output_dir="$run_dir/checkpoints" "${extra[@]}" 2>&1 | tee "$run_dir/train.log"
 elapsed=$((SECONDS - start))
 printf 'training_wall_seconds=%s\ntraining_gpu_seconds=%s\n' "$elapsed" "$((elapsed * gpus))" >> "$run_dir/provenance.txt"
 
-checkpoint=$(find "$run_dir" -maxdepth 1 -type d -name 'checkpoint-*' -print)
+checkpoint=$(find "$run_dir/checkpoints" -maxdepth 1 -type d -name 'checkpoint-*' -print)
 if [[ -z "$checkpoint" || "$checkpoint" == *$'\n'* ]]; then
     printf 'Expected exactly one exported checkpoint.\n' >&2
     exit 1
