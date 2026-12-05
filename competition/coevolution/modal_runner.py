@@ -6,8 +6,6 @@ from pathlib import Path
 
 import modal
 
-DIRECTORY = Path(__file__).resolve().parent
-ROOT = DIRECTORY.parents[1]
 IMAGE_TAG = "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
 REMOTE = Path("/workspace/competition/coevolution")
 ARTIFACTS = Path("/workspace/artifacts/coevolution")
@@ -23,12 +21,15 @@ image = (
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
         }
     )
-    .add_local_file(
-        ROOT / "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
-        "/workspace/jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
-    )
-    .add_local_dir(DIRECTORY, str(REMOTE), ignore=["__pycache__/**", ".gitignore"])
 )
+
+if modal.is_local():
+    directory = Path(__file__).resolve().parent
+    root = directory.parents[1]
+    image = image.add_local_file(
+        root / "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
+        "/workspace/jinja-templates/gpt-oss/gpt-oss-multiturn.jinja",
+    ).add_local_dir(directory, str(REMOTE), ignore=["__pycache__/**", ".gitignore"])
 
 
 def training(stage, gpu_count, revision):
@@ -90,10 +91,10 @@ def main(stage: str = "smoke", gpu_count: int = 2, split: str = "dev"):
         raise SystemExit("Use --stage smoke|full --gpu-count 2|8, or --stage eval --split dev|final.")
     if split not in ("dev", "final"):
         raise SystemExit("Split must be dev or final.")
-    dirty = subprocess.check_output(["git", "status", "--porcelain", "--", str(DIRECTORY)], cwd=ROOT, text=True)
+    dirty = subprocess.check_output(["git", "status", "--porcelain", "--", str(directory)], cwd=root, text=True)
     if dirty.strip():
         raise SystemExit("Commit the CoEvolution source before launching a tracked job.")
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     if stage == "eval":
         evaluate.remote(split)
     else:
