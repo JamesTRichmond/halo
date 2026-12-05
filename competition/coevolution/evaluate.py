@@ -122,6 +122,9 @@ def decode(model_source, revision, batch_size):
         dtype=torch.bfloat16,
         quantization_config=Mxfp4Config(dequantize=True) if model_source == BASE else None,
     ).eval()
+    # A HALO export retains its training router configuration. Cached generation
+    # only needs next-token logits, and its full attention mask includes past tokens.
+    generation_model.config.output_router_logits = False
 
     def generate(chats, seed):
         set_seed(seed)
@@ -196,6 +199,7 @@ def run(group, generate, selected, chosen_seeds):
                     "generated": text,
                 }
             )
+        print(f"Completed {group}, seed {seed}.", flush=True)
     return output
 
 

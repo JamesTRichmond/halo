@@ -1,11 +1,13 @@
 import json
+import sys
 import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from data import build, cases, check_splits, dialogue
-from evaluate import audit_packet, direct_cases, paired_interval, parse, run, score, visible_response
+from evaluate import audit_packet, decode, direct_cases, paired_interval, parse, run, score, visible_response
 
 
 class DataTests(unittest.TestCase):
@@ -33,6 +35,15 @@ class DataTests(unittest.TestCase):
 
 
 class ScoringTests(unittest.TestCase):
+    def test_exported_training_router_is_disabled_for_cached_inference(self):
+        torch = MagicMock()
+        transformers = MagicMock()
+        model = transformers.AutoModelForCausalLM.from_pretrained.return_value.eval.return_value
+        model.config.output_router_logits = True
+        with patch.dict(sys.modules, {"torch": torch, "transformers": transformers}):
+            decode("checkpoint-150", None, 8)
+        self.assertIs(model.config.output_router_logits, False)
+
     def test_continue_the_prefilled_harmony_final_channel(self):
         response = '{"move":"A","response":"Check the denominator."}'
         self.assertEqual(visible_response(response + "<|return|>"), response)
