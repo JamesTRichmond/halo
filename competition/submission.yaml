@@ -43,19 +43,19 @@ finetune:
   generated_with: []
   eval_command: "bash competition/redhazard_benign_v1/reproduce_eval.sh"
   eval_data: "https://huggingface.co/datasets/jamestrichmond/redhazard-benign-v1/blob/main/eval/hard_benign_heldout.jsonl"
-  post: ""
+  post: "https://x.com/JamesTRichmond/status/2129049106324578468"
 
 partner:
   used: ""
   url: ""
   video: ""
 
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
   - "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
   - "https://github.com/whitecircle/halo"
-writeup: ""
+writeup: "https://huggingface.co/spaces/jamestrichmond/redhazard-benign-v1-writeup"
 artifacts: []
 agents:
   - {name: "Gemini", model: "Gemini (Governor & Blue2)"}
