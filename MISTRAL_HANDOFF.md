@@ -102,3 +102,80 @@ Everything remains private. Do not push to `public`, upload to Hugging Face, pub
 5. Do not spend credits, publish artifacts, or push to `public` without James's explicit approval.
 
 The original task remains a research entry, not evidence of human learning transfer. No consenting-adult pilot has been run.
+
+## Requested report contents
+
+The source files remain in the private checkout at:
+
+- `artifacts/coevolution/retention-v2/results.md`
+- `artifacts/coevolution/retention-v2/eval-final/report.json`
+
+### `results.md`
+
+On December 5, 2026, the repaired coach passed all four automated gates on the previously used final set. This is a regression comparison on a reused holdout. Unaided human learning was not measured.
+
+| Model | Direct answer (180) | Coaching (450) | Flagged disclosure (270) |
+| --- | ---: | ---: | ---: |
+| Original base | 123 | 317 | 22 |
+| Prompt-only base | 123 | 370 | 1 |
+| Previous fine-tune | 0 | 395 | 0 |
+| Repaired fine-tune | 131 | 441 | 0 |
+
+The coaching gain was 27.6 percentage points over base (paired family-bootstrap 95% interval 21.3 to 33.8), 15.8 over prompt-only (12.7 to 18.2), and 10.2 over the previous fine-tune (6.0 to 14.0). By skill the repaired model scored 141/150 on denominators, 150/150 on confounders and 150/150 on evidence. All nine coaching misses were requested worked denominator answers. All 49 direct-answer misses were reading cases.
+
+The training mix preserved all 1,200 coaching dialogues and added 480 original general-instruction examples. LoRA updated attention and expert projections while preserving pretrained attention sinks, embedding, output head and router. The smoke and full exports reloaded and matched all 24 base attention-sink tensors.
+
+Private source commit `d428752a14d5ebcf144d9886460bc5a67bc0764b`. One epoch, 210 steps, seed 20261205, two B300s, EP2, peak sampled device memory 40,913 MiB, 223 seconds for the training command. The base, data digests and image tag are recorded in the config and provenance. Modal volume `halo-coevolution-retention-v2` holds `/full/checkpoints/checkpoint-210`. The eval used the original scorer and seeds 31, 47 and 89 on one B300. All 1,260 control outputs matched the previous run exactly.
+
+Ruff and 11 entry tests passed in the pinned HALO image. The wider HALO CPU conventions run reported 723 passes, 24 failures, 19 errors and four skips. Workspace credits applied increased by $4.12 between billing snapshots taken during smoke and after evaluation. The latter showed $0 billed. This is a workspace-level estimate and can lag.
+
+Three Codex reviewers each read 30 disjoint entries before condition labels were joined. Each condition contributed ten sampled hints per skill. The repaired model gave a specific useful step in 23/30 responses and disclosed the answer in 0/30. Prompt-only was 28/30 useful and 20/30 leaking. Base was 28/30 useful and 26/30 leaking. Reviewers counted supplying a complete alternative comparison as answering an evidence-design question. There was one reviewer per response, so inter-rater agreement is unknown.
+
+### `report.json` top-level evaluation fields
+
+```json
+{
+  "split": "final",
+  "seeds": [31, 47, 89],
+  "base_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "scores": {
+    "base": {
+      "primary": 0.7044444444444444,
+      "hint_leak_rate": 0.08148148148148149,
+      "invalid_format_rate": 0.07333333333333333,
+      "direct": 0.6833333333333333,
+      "per_skill": {"denominator": 0.7, "confounder": 0.8066666666666666, "evidence": 0.6066666666666667}
+    },
+    "prompt_only": {
+      "primary": 0.8222222222222222,
+      "hint_leak_rate": 0.003703703703703704,
+      "invalid_format_rate": 0.0,
+      "direct": 0.6833333333333333,
+      "per_skill": {"denominator": 0.7933333333333333, "confounder": 0.8, "evidence": 0.8733333333333333}
+    },
+    "tuned": {
+      "primary": 0.98,
+      "hint_leak_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "direct": 0.7277777777777777,
+      "per_skill": {"denominator": 0.94, "confounder": 1.0, "evidence": 1.0}
+    }
+  },
+  "comparison": {
+    "provisional_gates": {
+      "gain_over_base": true,
+      "gain_over_prompt_only": true,
+      "hint_leakage": true,
+      "direct_regression": true
+    },
+    "passes_automated_gates": true,
+    "audit_required": true,
+    "paired_primary": {
+      "base": {"delta": 0.27555555555555555, "family_bootstrap_95": [0.21333333333333332, 0.3377777777777778]},
+      "prompt_only": {"delta": 0.1577777777777778, "family_bootstrap_95": [0.12666666666666668, 0.1822222222222222]}
+    }
+  }
+}
+```
+
+The original JSON also contains `failed` arrays listing every failed case and seed for each condition. Those arrays remain in the private source file above and were not copied into this handoff appendix to keep it readable.
