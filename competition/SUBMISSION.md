@@ -1,42 +1,33 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+- Title: CoEvolution Reasoning Coach
+- Track: `ft-gpt-oss`
+- Model: `openai/gpt-oss-20b`
+- Final public-fork branch planned: `work`
 
-## Track
+## What changed
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+A supervised LoRA recipe, deterministic case generator, and held-out scoring command for a coach that helps learners compare rates, identify confounders, and choose evidence. The CLI demo presents a fresh problem to solve unaided after coaching.
 
-## What changed and why
+## Results
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
-
-## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+GPU training, checkpoint reload, and paired model evaluation are pending.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python competition/coevolution/evaluate.py --mode single --out artifacts/coevolution/eval
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Pass `--model` for the exported checkpoint. See [the runbook](coevolution/README.md) for training and paired evaluation.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+[OpenAI GPT-OSS 20B](https://huggingface.co/openai/gpt-oss-20b) and [Halo’s GPT-OSS recipe](https://whitecircle.com/halo/docs/cookbooks/halo-gpt-oss-cookbook).
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+English structured coaching cases. Automated answer-leak screening has limited paraphrase coverage.
 
 ## Acknowledgment
 

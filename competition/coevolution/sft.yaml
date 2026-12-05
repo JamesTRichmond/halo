@@ -1,0 +1,49 @@
+model_name_or_path: openai/gpt-oss-20b
+model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001
+dataset:
+  - ./artifacts/coevolution/halo_dataset
+conversation_field: messages
+chat_template: jinja-templates/gpt-oss/gpt-oss-multiturn.jinja
+force_chat_template: true
+assistant_message_template: <|start|>assistant<|channel|>final<|message|>
+dataset_num_proc: 4
+expert_parallel_size: 2
+ep_scope: node
+use_grouped_gemm: true
+max_concurrent_loading: 2
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_up_proj
+  - down_proj
+lora_modules_to_save:
+  - embed_tokens
+  - lm_head
+  - router
+merge_expert_lora_on_save: true
+packing: false
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: false
+num_train_epochs: 1.0
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 4
+seed: 20261205
+output_dir: artifacts/coevolution/full
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
