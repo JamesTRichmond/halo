@@ -27,6 +27,8 @@ Coaching gain over base 27.6 percentage points (paired family-bootstrap 95% inte
 python competition/coevolution/evaluate.py --mode single --out artifacts/coevolution/eval
 ```
 
+Writeup: https://huggingface.co/spaces/jamestrichmond/coevolution-reasoning-coach. Model and dataset: https://huggingface.co/jamestrichmond/coevolution-reasoning-coach and https://huggingface.co/datasets/jamestrichmond/coevolution-reasoning-coach.
+
 Pass `--model` for the exported checkpoint. See [the runbook](coevolution/README.md) for training and paired evaluation.
 
 ## What it builds on
