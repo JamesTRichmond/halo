@@ -60,7 +60,7 @@ def push():
 
     checkpoint = checkpoint_path()
     api = HfApi()
-    source = digests(checkpoint)
+    source = {name: want for name, want in digests(checkpoint).items() if name != "README.md"}
     commit = api.upload_folder(
         folder_path=str(checkpoint),
         repo_id=REPO,
@@ -76,6 +76,13 @@ def push():
     for name, want in source.items():
         if hashlib.sha256((verify / name).read_bytes()).hexdigest() != want:
             raise SystemExit(f"Roundtrip mismatch for {name}.")
+    api.upload_file(
+        path_or_fileobj=str(REMOTE / "MODEL_CARD_DRAFT.md"),
+        path_in_repo="README.md",
+        repo_id=REPO,
+        repo_type="model",
+        commit_message="Restore model card after checkpoint upload",
+    )
     print(f"pushed {REPO}@{commit} and verified {len(source)} files", flush=True)  # noqa: T201 - CLI progress output.
     return commit
 
