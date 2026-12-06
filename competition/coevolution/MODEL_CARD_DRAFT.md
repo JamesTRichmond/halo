@@ -12,6 +12,8 @@ tags:
 
 # CoEvolution Reasoning Coach
 
+![CoEvolution Reasoning Coach](assets/model-card-banner.jpg)
+
 A supervised LoRA fine-tune of GPT-OSS 20B for the White Circle Halo Competition (`ft-gpt-oss` track). Given a case, a learner attempt, and candidate next moves, the coach selects a move and gives concise feedback: identify the missing reasoning step, offer one targeted hint, and hand the learner a fresh problem for unaided practice. A worked answer is given only after an explicit request. The intended scope is everyday evidence evaluation in English across three skills: misleading denominators, plausible confounders, and evidence that would change a conclusion.
 
 ## Training
