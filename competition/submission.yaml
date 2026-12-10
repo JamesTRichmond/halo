@@ -25,6 +25,11 @@ schema: 1
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
 track: "ft-mistral"
 
+# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
+# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
+# and the submitted commit is your submission.
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
+
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
@@ -52,11 +57,11 @@ description: "Post-trains mistralai/Ministral-3-8B-Instruct-2512-BF16 with Halo 
 # empty on an optimization track (`opt-*`) only if you are citing a reference row rather than running a
 # command, or if you don't have a command for an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python3 competition/evaluation/run_eval.py --model jamestrichmond/shiftdispatch-ministral-3-8b-sft --manifest data-generation/shiftdispatch/eval_manifest.json --seeds 17 43 101 --output-dir /tmp/shiftdispatch-eval-out"
+  command: "python3 competition/evaluation/run_eval.py --model jamestrichmond/shiftdispatch-ministral-3-8b-sft --manifest data-generation/shiftdispatch/dev_manifest.json --seeds 17 43 101 --output-dir /tmp/shiftdispatch-eval-out"
   config: "competition/infra/sft_shiftdispatch.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 11       # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -111,7 +116,7 @@ finetune:
   dataset: "https://huggingface.co/datasets/jamestrichmond/shiftdispatch-sft-420"
   dataset_code: "data-generation/shiftdispatch/build_sft_fixtures.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python3 competition/evaluation/run_eval.py --model jamestrichmond/shiftdispatch-ministral-3-8b-sft --manifest data-generation/shiftdispatch/eval_manifest.json --seeds 17 43 101 --output-dir /tmp/shiftdispatch-eval-out"
+  eval_command: "python3 competition/evaluation/run_eval.py --model jamestrichmond/shiftdispatch-ministral-3-8b-sft --manifest data-generation/shiftdispatch/dev_manifest.json --seeds 17 43 101 --output-dir /tmp/shiftdispatch-eval-out"
   eval_data: "data-generation/shiftdispatch/eval_manifest.json"
   post: "https://x.com/JamesTRichmond/status/2130558792832028981"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -162,7 +167,7 @@ agents:             # coding agents used: - {name: "Claude Code", model: "..."}
 - {name: "GitHub Copilot", model: "claude-fable-5.2"}
 - {name: "OpenAI Codex", model: "gpt-5-codex"}
 - {name: "Google Antigravity", model: "gemini-4-carbon-medium"}
-notes: ""           # free form: anything else the judges should know
+notes: "run.command and finetune.eval_command point at the 60-case development manifest so the judges rerun stays inside the reproduce budget; the full held-out evaluation (240 cases x 3 seeds 17/43/101, run 20261209T022504Z-heldout240) measured 449/720 strict successes, 62.36 percent, with 2770.680 s summed per-completion generation latency (46.18 min, a lower bound on container wall time). The base model scores 0/180 on the development set, all failures at the JSON stage. Training: 159 steps, 506.27 s on the same H200, adapter SHA-256 bbe89d61970e0ae982b940e27b8a3be86e347f757386a7ab0be31ac12be3bfd9, base model revision fb3313d27dd71163eb24636a1845883489b542f2."           # free form: anything else the judges should know
 limitations: "Recommendation-only dispatch outputs (execution_status: NOT_EXECUTED) with no live schedule mutation; U.S. federal EPA Section 608 stationary-refrigeration scope paired with explicitly fictional employer policy packets (no state or local regulatory packets); text-only LoRA adaptation over the 238 language projections of Mistral3ForConditionalGeneration with the Pixtral vision tower untouched."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
