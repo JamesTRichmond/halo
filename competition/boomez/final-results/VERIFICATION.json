@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "cases": 36,
+  "expected_records": 324,
+  "generated_records": 324,
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "arms": [
+    "base_neutral",
+    "base_task",
+    "tuned_task"
+  ],
+  "task_arm_messages_and_encoded_inputs_identical": true,
+  "per_case_evidence_identical_across_all_arms": true
+}

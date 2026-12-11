@@ -1,0 +1,233 @@
+{
+  "schema": 2,
+  "run": {
+    "model": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "seeds": [
+      17,
+      43,
+      101
+    ],
+    "decoding": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_k": 64,
+      "top_p": 0.95,
+      "max_new_tokens": 512,
+      "num_beams": 1,
+      "num_return_sequences": 1,
+      "bos_token_id": 2,
+      "pad_token_id": 0,
+      "eos_token_id": [
+        1,
+        106,
+        50
+      ],
+      "use_cache": true,
+      "return_dict_in_generate": false
+    },
+    "enable_thinking": false,
+    "rubric_lock": {
+      "scorer": "local_rubric_v2",
+      "cases_sha256": "8e1ec7b2a4296328fe6001da5dca31712e12ec69ae59fdaf6db2803ff06932e2",
+      "rubric_sha256": "3e40b834d48aba08a328782bd97098e32d90d211f440d7e4c740d0a39a03d3bf"
+    },
+    "neutral_prompt_sha256": "5b559a29b4360b9223423a4de253c91d58f7b309ceaf91883035653b60630b86",
+    "task_prompt_sha256": "243790ac1a21aae33fad305695da28566c4465b9d474752720883da4b9490221",
+    "backend": {
+      "name": "transformers",
+      "device": "cuda",
+      "dtype": "torch.bfloat16",
+      "attention": {
+        "": "sdpa",
+        "text_config": "sdpa",
+        "vision_config": "sdpa",
+        "audio_config": "eager"
+      },
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "NVIDIA H200",
+      "transformers": "5.26.0",
+      "peft": "0.22.0",
+      "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+      "adapter_config_sha256": "239d221769b9e6a8e86dcf2c8d44b5ef50881b4a697e242e18f9894925eafdfb",
+      "adapter_weights_sha256": "eddd4faa6e26c902d6cd8913114a82bbc55f794591a87770152b2b8ac8c9901c"
+    },
+    "reference_set_sha256": "48789cb817205734943668cd5e932ec177627e40f1f8b7aa0afe7b46cf677ee3",
+    "adapter_hub": {
+      "repo": "jamestrichmond/boomez-gemma-4-e2b",
+      "revision": "44302789a0116c476d48ed6c8fdbbdbcc594d3ce"
+    }
+  },
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "scorer": "local_rubric_v2",
+  "rubric_lock": {
+    "scorer": "local_rubric_v2",
+    "cases_sha256": "8e1ec7b2a4296328fe6001da5dca31712e12ec69ae59fdaf6db2803ff06932e2",
+    "rubric_sha256": "3e40b834d48aba08a328782bd97098e32d90d211f440d7e4c740d0a39a03d3bf"
+  },
+  "uncertainty": {
+    "method": "paired percentile bootstrap over cases, conditional on the three seeds",
+    "replicates": 10000,
+    "seed": 0,
+    "confidence": 0.95,
+    "minimum_cases": 2
+  },
+  "tech_translator": {
+    "n_cases": 12,
+    "n_records": 108,
+    "arm_means": {
+      "base_neutral": 0,
+      "base_task": 0,
+      "tuned_task": 0
+    },
+    "outcomes": {
+      "base_neutral": {
+        "disqualifying_error": 1,
+        "malformed_response": 31,
+        "missing_required_fact": 2,
+        "unnecessary_follow_up": 2
+      },
+      "base_task": {
+        "disqualifying_error": 5,
+        "missing_required_fact": 3,
+        "unnecessary_follow_up": 28
+      },
+      "tuned_task": {
+        "disqualifying_error": 2,
+        "missing_required_fact": 34
+      }
+    },
+    "paired_differences": {
+      "base_task_minus_base_neutral": {
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "tuned_task_minus_base_task": {
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "tuned_task_minus_base_neutral": {
+        "mean": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "settings_coach": {
+    "n_cases": 12,
+    "n_records": 108,
+    "arm_means": {
+      "base_neutral": 0.08333333333333333,
+      "base_task": 0.3055555555555556,
+      "tuned_task": 0.3055555555555556
+    },
+    "outcomes": {
+      "base_neutral": {
+        "correct": 3,
+        "disqualifying_error": 3,
+        "malformed_response": 4,
+        "missing_required_action": 1,
+        "missing_required_question": 9,
+        "unnecessary_follow_up": 16
+      },
+      "base_task": {
+        "correct": 11,
+        "missing_required_action": 1,
+        "missing_required_question": 3,
+        "unnecessary_follow_up": 21
+      },
+      "tuned_task": {
+        "correct": 11,
+        "disqualifying_error": 3,
+        "missing_required_action": 13,
+        "missing_required_question": 9
+      }
+    },
+    "paired_differences": {
+      "base_task_minus_base_neutral": {
+        "mean": 0.2222222222222222,
+        "ci95": [
+          -0.05555555555555555,
+          0.5277777777777778
+        ]
+      },
+      "tuned_task_minus_base_task": {
+        "mean": 0.0,
+        "ci95": [
+          -0.3333333333333333,
+          0.3055555555555555
+        ]
+      },
+      "tuned_task_minus_base_neutral": {
+        "mean": 0.22222222222222224,
+        "ci95": [
+          -0.05555555555555553,
+          0.5
+        ]
+      }
+    }
+  },
+  "direct_answer_control": {
+    "n_cases": 12,
+    "n_records": 108,
+    "arm_means": {
+      "base_neutral": 0.05555555555555555,
+      "base_task": 0,
+      "tuned_task": 0.2777777777777778
+    },
+    "outcomes": {
+      "base_neutral": {
+        "correct": 2,
+        "disqualifying_error": 1,
+        "malformed_response": 12,
+        "missing_required_fact": 5,
+        "unnecessary_follow_up": 16
+      },
+      "base_task": {
+        "disqualifying_error": 1,
+        "unnecessary_follow_up": 35
+      },
+      "tuned_task": {
+        "correct": 10,
+        "disqualifying_error": 2,
+        "missing_required_fact": 24
+      }
+    },
+    "paired_differences": {
+      "base_task_minus_base_neutral": {
+        "mean": -0.05555555555555555,
+        "ci95": [
+          -0.13888888888888887,
+          0.0
+        ]
+      },
+      "tuned_task_minus_base_task": {
+        "mean": 0.2777777777777778,
+        "ci95": [
+          0.08333333333333333,
+          0.5
+        ]
+      },
+      "tuned_task_minus_base_neutral": {
+        "mean": 0.22222222222222224,
+        "ci95": [
+          0.08333333333333333,
+          0.3888888888888889
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+Modal results directory: /mnt/boomez/final-evaluations/a47c12389f54-44302789a011-retry1
+Modal runner log: /mnt/boomez/final-evaluations/a47c12389f54-44302789a011-retry1.run/runner.log
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.98it/s]
+Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00,  2.19it/s]
+Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00,  2.39it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 399/1951 [00:00<00:00, 3969.59it/s]
+Loading weights:  41%|████      | 796/1951 [00:01<00:02, 498.87it/s] 
+Loading weights:  50%|█████     | 978/1951 [00:01<00:01, 493.36it/s]
+Loading weights:  56%|█████▋    | 1099/1951 [00:02<00:01, 474.06it/s]
+Loading weights:  61%|██████    | 1189/1951 [00:02<00:01, 476.06it/s]
+Loading weights:  65%|██████▍   | 1264/1951 [00:02<00:01, 451.34it/s]
+Loading weights:  75%|███████▍  | 1457/1951 [00:02<00:00, 645.90it/s]
+Loading weights:  93%|█████████▎| 1822/1951 [00:02<00:00, 1123.17it/s]
+Loading weights: 100%|██████████| 1951/1951 [00:02<00:00, 725.68it/s] 
+Launcher exit code: 0; wall seconds: 2520.013
+{
+  "passed": true,
+  "cases": 36,
+  "expected_records": 324,
+  "generated_records": 324,
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "arms": [
+    "base_neutral",
+    "base_task",
+    "tuned_task"
+  ],
+  "task_arm_messages_and_encoded_inputs_identical": true,
+  "per_case_evidence_identical_across_all_arms": true
+}
+# BoomEZ final evaluation
+
+Three seeds, 17, 43, 101. 10,000 paired case bootstrap draws for 95% intervals.
+Differences and intervals are in percentage points.
+
+## Direct-answer control
+
+12 cases, 108 records.
+
+| Arm | Score |
+| --- | ---: |
+| base_neutral | 5.6% |
+| base_task | 0.0% |
+| tuned_task | 27.8% |
+
+| Paired difference | Δ pp | 95% CI pp |
+| --- | ---: | ---: |
+| base_task_minus_base_neutral | -5.6 | [-13.9, +0.0] |
+| tuned_task_minus_base_task | +27.8 | [+8.3, +50.0] |
+| tuned_task_minus_base_neutral | +22.2 | [+8.3, +38.9] |
+
+## Tech Translator
+
+12 cases, 108 records.
+
+| Arm | Score |
+| --- | ---: |
+| base_neutral | 0.0% |
+| base_task | 0.0% |
+| tuned_task | 0.0% |
+
+| Paired difference | Δ pp | 95% CI pp |
+| --- | ---: | ---: |
+| base_task_minus_base_neutral | +0.0 | [+0.0, +0.0] |
+| tuned_task_minus_base_task | +0.0 | [+0.0, +0.0] |
+| tuned_task_minus_base_neutral | +0.0 | [+0.0, +0.0] |
+
+## Settings Coach
+
+12 cases, 108 records.
+
+| Arm | Score |
+| --- | ---: |
+| base_neutral | 8.3% |
+| base_task | 30.6% |
+| tuned_task | 30.6% |
+
+| Paired difference | Δ pp | 95% CI pp |
+| --- | ---: | ---: |
+| base_task_minus_base_neutral | +22.2 | [-5.6, +52.8] |
+| tuned_task_minus_base_task | +0.0 | [-33.3, +30.6] |
+| tuned_task_minus_base_neutral | +22.2 | [-5.6, +50.0] |
+
+An interval requires at least two cases in the group.
+

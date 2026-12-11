@@ -7,7 +7,7 @@ attn_implementation: sdpa
 # Original training JSONL SHA-256: 70036a449b3ad7f45fd585d852e519aeac84e8174fdaa579b2be0d3d5eb968f1
 # Five answers were reworded after training for publication; their meaning is unchanged.
 dataset:
-  - competition/boomez/train.jsonl
+  - competition/boomez/train-full.jsonl
 conversation_field: messages
 train_on_completions_only: true
 assistant_message_template: "<|turn>model\n"
@@ -25,14 +25,15 @@ gradient_accumulation_steps: 8
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: false
-num_train_epochs: 1.0
+num_train_epochs: 20.0
 learning_rate: 1.0e-4
 lr_scheduler_type: cosine
 seed: 17
 
 eval_strategy: "no"
-save_strategy: epoch
-save_total_limit: 1
+save_strategy: steps
+save_steps: 75
+save_total_limit: 4
 save_only_model: true
 output_dir: checkpoints/boomez
 

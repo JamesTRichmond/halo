@@ -9,34 +9,42 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-E2B-it
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Best-use tracks: modal, firecrawl
 - Team lead: @JamesTRichmond
 - Branch of the public fork that holds the final code: boomez
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+An iPhone settings assistant trained with Halo LoRA to explain technical terms, give one next Settings action, and ask for the iOS version when it changes the answer.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+The strict pass rate on the 24 main cases was **15.277778%** for base Gemma with the task prompt and **15.277778%** for the tuned adapter with the same prompt. Each arm produced 72 main responses. Direct-answer controls are reported separately.
+
+| Group | Base, neutral prompt | Base, task prompt | Tuned, task prompt |
+| --- | ---: | ---: | ---: |
+| Main cases pooled | 4.166667% | 15.277778% | 15.277778% |
+| Tech Translator | 0% | 0% | 0% |
+| Settings Coach | 8.333333% | 30.555556% | 30.555556% |
+| Direct-answer control | 5.555556% | 0% | 27.777778% |
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash competition/boomez/run-final.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One H200. The recorded cold run took 42.00 minutes.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- https://github.com/whitecircle/halo
+- https://huggingface.co/google/gemma-4-E2B-it
+- https://support.apple.com/guide/iphone/welcome/ios
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Text-only iPhone tasks. No physical-device testing. The phrase-based scorer can miss valid paraphrases. The locked reference selector supplied zero cards on the 36 frozen cases. The trajectory archive contains chat exports and terminal logs; native Codex rollouts were unavailable.
 
 ## Acknowledgment
 
