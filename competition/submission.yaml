@@ -107,7 +107,7 @@ finetune:
                         # make it public for your final submission.
   recipe: ""            # path of the Halo config you trained with
   command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/jamestrichmond/boomez-iphone-settings/tree/5bc4cc4bd496ef21df9f36b82408bd02293083ed"           # where your FULL training dataset is, on HuggingFace
   dataset_code: ""      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
@@ -158,7 +158,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Gemma base revision 4adf15748de9e1a0097b6274cee9c15836c41c37."           # free form: anything else the judges should know
+notes: "Gemma base revision 4adf15748de9e1a0097b6274cee9c15836c41c37. Checkpoint 150 was trained on BoomEZ dataset revision fff3e6f7f8747258750711e9dd5bd9290442be68. Five assistant answers were reworded after training for third-party wording hygiene, with their meaning unchanged."           # free form: anything else the judges should know
 limitations: ""     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

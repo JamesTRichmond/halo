@@ -2,6 +2,10 @@ model_name_or_path: google/gemma-4-E2B-it
 model_revision: "4adf15748de9e1a0097b6274cee9c15836c41c37"
 attn_implementation: sdpa
 
+# Public dataset: https://huggingface.co/datasets/jamestrichmond/boomez-iphone-settings/tree/5bc4cc4bd496ef21df9f36b82408bd02293083ed
+# Checkpoint 150 used the original wording: https://huggingface.co/datasets/jamestrichmond/boomez-iphone-settings/tree/fff3e6f7f8747258750711e9dd5bd9290442be68
+# Original training JSONL SHA-256: 70036a449b3ad7f45fd585d852e519aeac84e8174fdaa579b2be0d3d5eb968f1
+# Five answers were reworded after training for publication; their meaning is unchanged.
 dataset:
   - competition/boomez/train.jsonl
 conversation_field: messages
