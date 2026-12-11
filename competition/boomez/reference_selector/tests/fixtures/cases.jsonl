@@ -1,0 +1,6 @@
+{"id":"unknown-ios","user_prompt":"Where do I let Notes open from the Lock Screen?"}
+{"id":"known-ios","user_prompt":"I'm on iOS 18.2. Where is Notes for the Lock Screen?"}
+{"id":"unrelated","user_prompt":"How much water should I give a ficus?","required_facts":["Notes and Lock Screen"],"expected_next_action":"AirDrop","pass_rule":"demo screen","model_output":"I am on iOS 18"}
+{"id":"tie","user_prompt":"Where is the demo screen?"}
+{"id":"comparison","user_prompt":"Is Notes on the lock screen different on iOS 17 and iOS 18?"}
+{"id":"unsupported","user_prompt":"My iPhone runs iOS 19. How do I find Notes for the Lock Screen?"}

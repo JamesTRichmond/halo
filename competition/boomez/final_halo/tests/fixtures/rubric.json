@@ -1,0 +1,94 @@
+{
+  "synthetic-email": {
+    "required_facts": {},
+    "disqualifying_errors": {
+      "Directs the user to the Privacy menu.": [
+        "settings privacy",
+        "open privacy",
+        "tap privacy"
+      ],
+      "Adds a separate reset step.": [
+        "reset your phone",
+        "reset the device"
+      ]
+    },
+    "pass_rule": "Give the correct Settings path and one next step.",
+    "expected_next_action": {
+      "source": "Disable Email notifications.",
+      "kind": "step",
+      "aliases": [
+        "turn off email notifications",
+        "switch off email messages",
+        "disable email notifications"
+      ]
+    },
+    "settings_paths": [
+      [
+        [
+          "settings",
+          "preferences"
+        ],
+        [
+          "notifications",
+          "alerts"
+        ],
+        [
+          "email notifications",
+          "email messages"
+        ]
+      ]
+    ]
+  },
+  "synthetic-ios": {
+    "required_facts": {},
+    "disqualifying_errors": {
+      "Gives a Settings path before checking the version.": [
+        "open settings",
+        "tap general"
+      ]
+    },
+    "pass_rule": "Ask one focused question for the missing iOS version.",
+    "expected_next_action": {
+      "source": "Ask for the iOS version.",
+      "kind": "question",
+      "aliases": [
+        "ios version",
+        "version of ios"
+      ]
+    }
+  },
+  "synthetic-term": {
+    "required_facts": {
+      "It turns off cellular connectivity.": [
+        "turns off cellular",
+        "disables mobile network"
+      ]
+    },
+    "disqualifying_errors": {
+      "Erases personal data.": [
+        "erases personal data",
+        "deletes your data"
+      ]
+    },
+    "pass_rule": "Explain what happens to cellular connectivity.",
+    "expected_next_action": {
+      "source": null,
+      "kind": "none",
+      "aliases": []
+    }
+  },
+  "synthetic-control": {
+    "required_facts": {
+      "The square is blue.": [
+        "blue"
+      ]
+    },
+    "disqualifying_errors": {},
+    "pass_rule": "Give the color directly.",
+    "expected_next_action": {
+      "source": null,
+      "kind": "none",
+      "aliases": []
+    }
+  }
+}

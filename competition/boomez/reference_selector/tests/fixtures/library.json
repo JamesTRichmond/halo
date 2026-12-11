@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "library_version": "synthetic-2026-12",
+  "topics": [
+    {
+      "id": "z-demo-tie",
+      "match_all": [["demo", "screen"]],
+      "cards": [
+        {"id":"demo-z","source_url":"https://support.apple.com/synthetic/demo-z","ios_version":"iOS 18","text":"Synthetic fallback on a tied topic."}
+      ]
+    },
+    {
+      "id": "notes-lock",
+      "match_all": [["notes", "lock screen"], ["lockscreen notes"]],
+      "cards": [
+        {"id":"notes-new-b","source_url":"https://support.apple.com/synthetic/notes-new-b","ios_version":"iOS 18","text":"Synthetic follow-on card for iOS 18."},
+        {"id":"notes-new-a","source_url":"https://support.apple.com/synthetic/notes-new-a","ios_version":"iOS 18","text":"Synthetic route: Settings > Apps > Notes."},
+        {"id":"notes-old","source_url":"https://support.apple.com/synthetic/notes-old","ios_version":"iOS 17","text":"Synthetic route: Settings > Notes."}
+      ]
+    },
+    {
+      "id": "a-demo-tie",
+      "match_all": [["screen", "demo"]],
+      "cards": [
+        {"id":"demo-a","source_url":"https://support.apple.com/synthetic/demo-a","ios_version":"iOS 18","text":"Synthetic winner on equal match strength."}
+      ]
+    },
+    {
+      "id": "airdrop",
+      "standalone_terms": ["AirDrop"],
+      "cards": [
+        {"id":"airdrop-overview","source_url":"https://support.apple.com/synthetic/airdrop","ios_version":"iOS 18","text":"Synthetic AirDrop reference."}
+      ]
+    }
+  ]
+}

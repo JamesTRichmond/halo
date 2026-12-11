@@ -1,0 +1,11 @@
+{
+  "synthetic-email": [
+    {"source_url":"https://example.test/settings","ios_version":"synthetic 1","text":"This fictional setting is in the notifications controls."}
+  ],
+  "synthetic-ios": [
+    {"source_url":"https://example.test/older","ios_version":"synthetic 1","text":"In the older fictional version the app has a main Settings entry."},
+    {"source_url":"https://example.test/newer","ios_version":"synthetic 2","text":"In the newer fictional version the app appears under Apps. The installed version is unknown."}
+  ],
+  "synthetic-term": [],
+  "synthetic-control": []
+}

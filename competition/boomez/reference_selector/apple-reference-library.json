@@ -1,0 +1,665 @@
+{
+  "library_version": "boomez-iphone-1",
+  "schema_version": 1,
+  "topics": [
+    {
+      "cards": [
+        {
+          "id": "ios-app-privacy-report-turn-on",
+          "ios_version": "iOS 15.2 or later",
+          "source_url": "https://support.apple.com/en-us/102188",
+          "text": "Feature: App Privacy Report.\nExplanation: App Privacy Report keeps a 7-day log of when apps used things like location, photos, camera, microphone, or contacts, and which internet domains they contacted. It only starts collecting after you turn it on, and the data stays encrypted on your iPhone.\nStarting screen: Settings > Privacy & Security.\nNext action: Tap App Privacy Report."
+        }
+      ],
+      "id": "ios-app-privacy-report-turn-on",
+      "match_all": [
+        [
+          "app privacy report"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-auto-lock-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/27/ios/27",
+          "text": "Feature: Auto-Lock.\nExplanation: Auto-Lock sets how long the screen stays on before the phone locks. If you leave it on the Home Screen untouched, the time is halved.\nStarting screen: Settings > Display & Brightness.\nNext action: Tap Auto-Lock."
+        }
+      ],
+      "id": "ios-auto-lock-ios27",
+      "match_all": [
+        [
+          "auto lock"
+        ],
+        [
+          "lock itself",
+          "sooner"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-data-protection-jargon",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/27/ios/27",
+          "text": "Feature: Data protection.\nExplanation: When you set a passcode, the iPhone encrypts your data with strong (256-bit AES) encryption tied to that passcode. Some apps may opt out."
+        }
+      ],
+      "id": "ios-data-protection-jargon",
+      "match_all": [
+        [
+          "what is data protection"
+        ],
+        [
+          "what does data protection"
+        ],
+        [
+          "iphone",
+          "data encryption",
+          "passcode"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-face-id-mask-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/27/ios/27",
+          "text": "Feature: Face ID with a Mask.\nExplanation: On iPhone 12 or later, Face ID can recognize you from the area around your eyes. Full-face recognition is still the most accurate.\nStarting screen: Settings > Face ID & Passcode.\nNext action: Turn on Face ID with a Mask."
+        }
+      ],
+      "id": "ios-face-id-mask-ios27",
+      "match_all": [
+        [
+          "face id",
+          "wearing a mask"
+        ],
+        [
+          "face id",
+          "with a mask"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-face-id-reset-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/27/ios/27",
+          "text": "Feature: Reset Face ID.\nExplanation: Resetting removes your saved face so Face ID stops working until you set it up again. You can also just turn off individual uses, like Password AutoFill.\nStarting screen: Settings > Face ID & Passcode.\nNext action: Tap Reset Face ID."
+        }
+      ],
+      "id": "ios-face-id-reset-ios27",
+      "match_all": [
+        [
+          "reset face id"
+        ],
+        [
+          "face id",
+          "remove my face"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-face-id-set-up-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/27/ios/27",
+          "text": "Feature: Face ID.\nExplanation: Face ID lets you unlock and approve things by looking at the phone. You need a passcode first. Face data is encrypted and stays on the iPhone.\nStarting screen: Settings > Face ID & Passcode.\nNext action: Tap Set up Face ID."
+        }
+      ],
+      "id": "ios-face-id-set-up-ios27",
+      "match_all": [
+        [
+          "face id",
+          "set up"
+        ],
+        [
+          "face id",
+          "setup"
+        ],
+        [
+          "face id",
+          "enable"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-face-id-temporarily-disable",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/27/ios/27",
+          "text": "Feature: Temporarily disable Face ID.\nExplanation: This pauses Face ID until the next successful unlock with your passcode.\nStarting screen: Any screen.\nNext action: Press and hold the side button and either volume button for 2 seconds."
+        }
+      ],
+      "id": "ios-face-id-temporarily-disable",
+      "match_all": [
+        [
+          "face id",
+          "temporarily"
+        ],
+        [
+          "face id",
+          "quickly disable"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-lockdown-mode-exclude-contact-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/en-us/105120",
+          "text": "Feature: Lockdown Mode — excluded contacts.\nExplanation: Starting with iOS 27 you can lift Lockdown Mode's messaging limits for specific contacts. If that contact's number or email changes, the limits come back automatically.\nStarting screen: Settings > Privacy & Security.\nNext action: Under Security, tap Lockdown Mode.\nClarify if needed: iOS version from Settings > General > About (needs iOS 27 or later)."
+        }
+      ],
+      "id": "ios-lockdown-mode-exclude-contact-ios27",
+      "match_all": [
+        [
+          "lockdown mode",
+          "exclude contact"
+        ],
+        [
+          "lockdown mode",
+          "trusted contact"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-lockdown-mode-jargon",
+          "ios_version": "iOS 16 or later",
+          "source_url": "https://support.apple.com/guide/security/lockdown-mode-security-sec2437264f0/web",
+          "text": "Feature: Lockdown Mode.\nExplanation: It's an optional, very strict security mode. Most people never need it. It trades convenience and some performance for a much smaller 'attack surface'—fewer features an attacker could abuse. Phone calls, plain text messages, and emergency SOS calls keep working."
+        }
+      ],
+      "id": "ios-lockdown-mode-jargon",
+      "match_all": [
+        [
+          "lockdown mode"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-lockdown-mode-turn-on",
+          "ios_version": "iOS 16 or later",
+          "source_url": "https://support.apple.com/en-us/105120",
+          "text": "Feature: Lockdown Mode.\nExplanation: Lockdown Mode is an extreme setting for the rare people who may be targeted by sophisticated spyware. It deliberately limits many features (message attachments, some web features, unknown FaceTime calls, accessory connections) to shrink what an attacker can use. The phone restarts to turn it on. It must be turned on separately on iPhone, iPad, and Mac; a paired Apple Watch follows the iPhone.\nStarting screen: Settings.\nNext action: Tap Privacy & Security.\nThe additional protections are documented for iOS 17 or later."
+        }
+      ],
+      "id": "ios-lockdown-mode-turn-on",
+      "match_all": [
+        [
+          "lockdown mode",
+          "turn on"
+        ],
+        [
+          "lockdown mode",
+          "enable"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passcode-change-ios27-scope-27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/27/ios/27",
+          "text": "Feature: Passcode.\nExplanation: Your passcode unlocks the phone and also switches on data encryption. Passcode Options lets you choose a longer custom code; custom alphanumeric and custom numeric are the strongest.\nIf the biometric type is unknown, ask: Does your iPhone unlock with Face ID, or does it have a Home button / Touch ID?\niPhone with Face ID. Starting screen: Settings. Next action: Tap Face ID & Passcode.\niPhone with Touch ID. Starting screen: Settings. Next action: Tap Touch ID & Passcode."
+        }
+      ],
+      "id": "ios-passcode-change-ios27",
+      "match_all": [
+        [
+          "change my passcode"
+        ],
+        [
+          "change passcode"
+        ],
+        [
+          "set a passcode"
+        ],
+        [
+          "passcode",
+          "change my iphone"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passcode-required-direct",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/27/ios/27",
+          "text": "Feature: Passcode required instead of Face ID.\nExplanation: That's a deliberate safety check. The passcode is required after a restart, after more than 48 hours without unlocking, after 6.5 days without a passcode unlock plus 4 hours without Face/Touch ID, after a remote lock, after 5 failed face/finger tries, or when Emergency SOS or Medical ID is started."
+        }
+      ],
+      "id": "ios-passcode-required-direct",
+      "match_all": [
+        [
+          "passcode",
+          "after restart"
+        ],
+        [
+          "passcode",
+          "after a restart"
+        ],
+        [
+          "passcode",
+          "after restarting"
+        ],
+        [
+          "passcode",
+          "instead of face id"
+        ],
+        [
+          "passcode",
+          "instead of touch id"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passkey-create-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/use-passkeys-to-sign-in-to-websites-and-apps-iphf538ea8d0/27/ios/27",
+          "text": "Feature: Create a passkey.\nExplanation: A supported app or website can offer to save a passkey in the Passwords app.\nStarting screen: Screen where a supported website or app offers to save a passkey (new-account setup, or the account settings or management screen after signing in).\nNext action: Tap Continue."
+        }
+      ],
+      "id": "ios-passkey-create-ios27",
+      "match_all": [
+        [
+          "create a passkey"
+        ],
+        [
+          "set up a passkey"
+        ],
+        [
+          "switch to a passkey"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passkey-delete-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/use-passkeys-to-sign-in-to-websites-and-apps-iphf538ea8d0/27/ios/27",
+          "text": "Feature: Delete a passkey.\nExplanation: Deleting a passkey is permanent but you can make a new one later. If you shared it with someone you no longer trust, create a replacement instead.\nStarting screen: Passwords app.\nNext action: Tap Passkeys."
+        }
+      ],
+      "id": "ios-passkey-delete-ios27",
+      "match_all": [
+        [
+          "delete a passkey"
+        ],
+        [
+          "remove a passkey"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passkey-other-device-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/use-passkeys-to-sign-in-to-websites-and-apps-iphf538ea8d0/27/ios/27",
+          "text": "Feature: Passkey from nearby device.\nExplanation: A compatible website can sign you in with a passkey saved on a nearby iPhone.\nStarting screen: Sign-in screen on the other device.\nNext action: Enter your user name in the account name field."
+        }
+      ],
+      "id": "ios-passkey-other-device-ios27",
+      "match_all": [
+        [
+          "passkey",
+          "nearby device"
+        ],
+        [
+          "passkey",
+          "another computer"
+        ],
+        [
+          "passkey",
+          "public computer"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passwords-autofill-turn-on",
+          "ios_version": "iOS 18 or later",
+          "source_url": "https://support.apple.com/en-us/120758",
+          "text": "Feature: AutoFill Passwords and Passkeys.\nExplanation: AutoFill enters passwords and passkeys you saved in the Passwords app, so you can use strong unique passwords without memorizing them.\nStarting screen: Settings > General.\nNext action: Tap AutoFill & Passwords."
+        }
+      ],
+      "id": "ios-passwords-autofill-turn-on",
+      "match_all": [
+        [
+          "autofill passwords"
+        ],
+        [
+          "autofill",
+          "passkeys"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passwords-security-recommendations",
+          "ios_version": "iOS 18 or later",
+          "source_url": "https://support.apple.com/en-us/120758",
+          "text": "Feature: Passwords — Security.\nExplanation: The Passwords app flags passwords that are easy to guess, reused, or may have appeared in a data leak, and recommends changing them.\nStarting screen: Passwords app.\nNext action: Tap Security."
+        }
+      ],
+      "id": "ios-passwords-security-recommendations",
+      "match_all": [
+        [
+          "passwords app",
+          "weak passwords"
+        ],
+        [
+          "passwords app",
+          "leaked passwords"
+        ],
+        [
+          "passwords app",
+          "security recommendations"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-passwords-verification-code",
+          "ios_version": "iOS 18 or later",
+          "source_url": "https://support.apple.com/en-us/120758",
+          "text": "Feature: Set Up Verification Code.\nExplanation: For sites with two-factor sign-in, the Passwords app can generate and fill the one-time codes.\nStarting screen: Passwords app > All.\nNext action: Tap the website or app."
+        }
+      ],
+      "id": "ios-passwords-verification-code",
+      "match_all": [
+        [
+          "passwords app",
+          "verification code"
+        ],
+        [
+          "passwords app",
+          "one time code"
+        ],
+        [
+          "passwords app",
+          "two factor codes"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-personal-hotspot-maximize-compatibility-jargon",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/share-your-internet-connection-iph45447ca6/27/ios/27",
+          "text": "Feature: Maximize Compatibility.\nExplanation: It helps older or picky devices connect to your hotspot, but may slow down connected devices while on.\nStarting screen: Settings > Personal Hotspot.\nNext action: Turn on Maximize Compatibility."
+        }
+      ],
+      "id": "ios-personal-hotspot-maximize-compatibility-jargon",
+      "match_all": [
+        [
+          "maximize compatibility"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-personal-hotspot-password-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/share-your-internet-connection-iph45447ca6/27/ios/27",
+          "text": "Feature: Personal Hotspot Wi-Fi password.\nExplanation: Changing the password disconnects anyone using the old one. The hotspot's name is your iPhone's name (change it in Settings > General > About > Name).\nStarting screen: Settings > Cellular > Personal Hotspot.\nNext action: Tap Wi-Fi password."
+        }
+      ],
+      "id": "ios-personal-hotspot-password-ios27",
+      "match_all": [
+        [
+          "hotspot password"
+        ],
+        [
+          "hotspot",
+          "change my wi fi password"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-personal-hotspot-set-up-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/share-your-internet-connection-iph45447ca6/27/ios/27",
+          "text": "Feature: Personal Hotspot.\nExplanation: Personal Hotspot shares your cellular data (not Wi-Fi) with other devices over Wi-Fi, Bluetooth, or cable. Not every carrier offers it and fees may apply.\nStarting screen: Settings > Cellular.\nNext action: Tap Set Up Personal Hotspot.\nClarify if needed: Whether you are setting up Personal Hotspot for the first time or turning an already-set-up hotspot on/off."
+        }
+      ],
+      "id": "ios-personal-hotspot-set-up-ios27",
+      "match_all": [
+        [
+          "set up personal hotspot"
+        ],
+        [
+          "personal hotspot",
+          "first time"
+        ],
+        [
+          "share cellular data",
+          "laptop"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-safety-check-emergency-reset-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/manage-information-sharing-with-safety-check-iph42f0b2d53/27/ios/27",
+          "text": "Feature: Safety Check — Emergency Reset.\nExplanation: Emergency Reset quickly stops sharing with people and apps. Consider whether stopping sharing could put you at risk.\nStarting screen: Settings > Privacy & Security > Safety Check.\nNext action: Tap Emergency Reset."
+        }
+      ],
+      "id": "ios-safety-check-emergency-reset-ios27",
+      "match_all": [
+        [
+          "emergency reset"
+        ],
+        [
+          "safety check",
+          "stop sharing"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-safety-check-jargon",
+          "ios_version": "iOS 16 or later",
+          "source_url": "https://support.apple.com/guide/personal-safety/safety-check-iphone-ios-16-ips2aad835e1/web",
+          "text": "Feature: Safety Check.\nExplanation: A built-in privacy review tool (iOS 16 or later) that shows who and what has access to your information and lets you cut it off quickly. It needs an Apple Account with two-factor authentication. It can't review everything—for example social media or accounts on other devices. Screen Time limits or a work management profile may hide some options, and Stolen Device Protection can change how it behaves."
+        }
+      ],
+      "id": "ios-safety-check-jargon",
+      "match_all": [
+        [
+          "safety check"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-safety-check-manage-sharing-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/manage-information-sharing-with-safety-check-iph42f0b2d53/27/ios/27",
+          "text": "Feature: Safety Check — Manage Sharing & Access.\nExplanation: Safety Check walks you through what you share with people and apps (like location in Find My, shared Photos/Notes/Calendar) and lets you stop sharing one item at a time. Changes save as you go.\nStarting screen: Settings > Privacy & Security > Safety Check.\nNext action: Tap Manage Sharing & Access."
+        }
+      ],
+      "id": "ios-safety-check-manage-sharing-ios27",
+      "match_all": [
+        [
+          "manage sharing access"
+        ],
+        [
+          "safety check",
+          "manage sharing"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-screen-time-other-features-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/block-features-or-content-with-screen-time-iph3ff83f3b1/27/ios/27",
+          "text": "Feature: Content & Privacy Restrictions — Other Features.\nExplanation: Under Other Features you can switch off built-in apps and features system-wide.\nStarting screen: Settings > Screen Time > Content & Privacy Restrictions.\nNext action: Tap Other Features."
+        }
+      ],
+      "id": "ios-screen-time-other-features-ios27",
+      "match_all": [
+        [
+          "screen time",
+          "other features"
+        ],
+        [
+          "screen time",
+          "block airdrop"
+        ],
+        [
+          "screen time",
+          "disable built in apps"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-screen-time-siri-ios27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/block-features-or-content-with-screen-time-iph3ff83f3b1/27/ios/27",
+          "text": "Feature: Content & Privacy Restrictions — Siri.\nExplanation: You can block Siri, allow only the classic Siri, or allow Siri AI (Beta) and pick which AI abilities are allowed. Options depend on your Siri version.\nStarting screen: Settings > Screen Time > Content & Privacy Restrictions.\nNext action: Tap Siri."
+        }
+      ],
+      "id": "ios-screen-time-siri-ios27",
+      "match_all": [
+        [
+          "screen time",
+          "siri"
+        ],
+        [
+          "content privacy restrictions",
+          "siri"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-stolen-device-protection-always-ios27-scope-26",
+          "ios_version": "iOS 26",
+          "source_url": "https://support.apple.com/guide/iphone/use-stolen-device-protection-iph17105538b/26/ios/26",
+          "text": "Feature: Stolen Device Protection — Always.\nExplanation: By default the extra checks only kick in away from familiar places. Choosing Always makes them apply everywhere.\nStarting screen: Stolen Device Protection. Next action: Tap Always."
+        },
+        {
+          "id": "ios-stolen-device-protection-always-ios27-scope-27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/use-stolen-device-protection-iph17105538b/27/ios/27",
+          "text": "Feature: Stolen Device Protection — Always.\nExplanation: By default the extra checks only kick in away from familiar places. Choosing Always makes them apply everywhere.\nStarting screen: Stolen Device Protection. Next action: Tap Always."
+        }
+      ],
+      "id": "ios-stolen-device-protection-always-ios27",
+      "match_all": [
+        [
+          "stolen device protection",
+          "always"
+        ],
+        [
+          "security delay",
+          "always"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-stolen-device-protection-security-delay-jargon",
+          "ios_version": "iOS 17.3 or later",
+          "source_url": "https://support.apple.com/en-us/120340",
+          "text": "Feature: Security Delay.\nExplanation: A Security Delay is a one-hour wait: you confirm with Face ID or Touch ID, wait an hour, then confirm again. It applies to big changes like your Apple Account password, your passcode, adding or removing Face ID/Touch ID, Reset All Settings, or turning the protection off. It gives you time to lock a stolen phone before a thief can change anything. The phone may end the wait early once it's back somewhere familiar."
+        }
+      ],
+      "id": "ios-stolen-device-protection-security-delay-jargon",
+      "match_all": [
+        [
+          "security delay"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-stolen-device-protection-turn-off-ios27-scope-26",
+          "ios_version": "iOS 26",
+          "source_url": "https://support.apple.com/guide/iphone/use-stolen-device-protection-iph17105538b/26/ios/26",
+          "text": "Feature: Stolen Device Protection.\nExplanation: You can switch it off in the same place. If you're away from home or work, or you chose Always, the phone makes you wait through a Security Delay first.\nStarting screen: Stolen Device Protection. Next action: Turn off Stolen Device Protection."
+        },
+        {
+          "id": "ios-stolen-device-protection-turn-off-ios27-scope-27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/use-stolen-device-protection-iph17105538b/27/ios/27",
+          "text": "Feature: Stolen Device Protection.\nExplanation: You can switch it off in the same place. If you're away from home or work, or you chose Always, the phone makes you wait through a Security Delay first.\nStarting screen: Stolen Device Protection. Next action: Turn off Stolen Device Protection."
+        }
+      ],
+      "id": "ios-stolen-device-protection-turn-off-ios27",
+      "match_all": [
+        [
+          "stolen device protection",
+          "turn off"
+        ],
+        [
+          "stolen device protection",
+          "disable"
+        ]
+      ]
+    },
+    {
+      "cards": [
+        {
+          "id": "ios-stolen-device-protection-turn-on-ios27-scope-26",
+          "ios_version": "iOS 26",
+          "source_url": "https://support.apple.com/guide/iphone/use-stolen-device-protection-iph17105538b/26/ios/26",
+          "text": "Feature: Stolen Device Protection.\nExplanation: This makes your iPhone ask for your face or fingerprint (not just the passcode) for sensitive actions when you're away from places you usually are. You enter your passcode first to open the setting.\nIf the biometric type is unknown, ask: Does your iPhone unlock with Face ID, or with Touch ID (a Home button, like iPhone SE)?\niPhone with Face ID. Starting screen: Settings. Next action: Tap Face ID & Passcode.\niPhone with Touch ID. Starting screen: Settings. Next action: Tap Touch ID & Passcode."
+        },
+        {
+          "id": "ios-stolen-device-protection-turn-on-ios27-scope-27",
+          "ios_version": "iOS 27",
+          "source_url": "https://support.apple.com/guide/iphone/use-stolen-device-protection-iph17105538b/27/ios/27",
+          "text": "Feature: Stolen Device Protection.\nExplanation: This makes your iPhone ask for your face or fingerprint (not just the passcode) for sensitive actions when you're away from places you usually are. You enter your passcode first to open the setting.\nIf the biometric type is unknown, ask: Does your iPhone unlock with Face ID, or with Touch ID (a Home button, like iPhone SE)?\niPhone with Face ID. Starting screen: Settings. Next action: Tap Face ID & Passcode.\niPhone with Touch ID. Starting screen: Settings. Next action: Tap Touch ID & Passcode."
+        }
+      ],
+      "id": "ios-stolen-device-protection-turn-on-ios27",
+      "match_all": [
+        [
+          "stolen device protection",
+          "turn on"
+        ],
+        [
+          "stolen device protection",
+          "enable"
+        ]
+      ]
+    }
+  ]
+}
